@@ -1,19 +1,39 @@
-import Stack from '@mui/material/Stack';
+
+import { useEffect, useState } from 'react';
+import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
+import { db } from '../firebase';
 import ProductCard from './ProductCard';
-import products from '../data/products.json';
 
 export default function ProductList() {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    const q = query(
+      collection(db, 'products'),
+      orderBy('id')
+    );
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      setProducts(
+        snapshot.docs.map((d) => d.data())
+      );
+    });
+
+    return unsubscribe;
+  }, []);
+
   return (
-    <Stack direction="row" spacing={2} useFlexGap sx={{ justifyContent: 'center', flexWrap: 'wrap' }}>
+    <>
       {products.map((product) => (
         <ProductCard
           key={product.id}
+          id={product.id}
           name={product.name}
           text={product.text}
           price={product.price}
           image={product.image}
         />
       ))}
-    </Stack>
+    </>
   );
 }
