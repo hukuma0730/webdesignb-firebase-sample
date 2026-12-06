@@ -342,7 +342,13 @@ function App() {
           <Box className="mobile-header">
             <Box className="brand-mark"><SportsEsportsRoundedIcon /></Box>
             <Typography variant="h6">俺たちの<span>ゲームルーム</span></Typography>
-            {user ? <Avatar className="user-avatar small-avatar">{displayName.slice(0, 1)}</Avatar> : <IconButton onClick={() => setAuthDialog(true)}><LoginRoundedIcon /></IconButton>}
+          {user ? (
+            <IconButton aria-label="ログアウト" onClick={() => signOut(auth).catch((error) => setNotice(getErrorMessage(error)))}>
+              <LogoutRoundedIcon />
+            </IconButton>
+          ) : (
+            <IconButton aria-label="ログイン" onClick={() => setAuthDialog(true)}><LoginRoundedIcon /></IconButton>
+          )}
           </Box>
           <Box className="page-heading">
             <Box>
@@ -354,7 +360,7 @@ function App() {
               </Typography>
             </Box>
             <Box className="mobile-search">
-              <TextField size="small" placeholder="検索..." value={search} onChange={(event) => setSearch(event.target.value)} InputProps={{ startAdornment: <InputAdornment position="start"><SearchRoundedIcon /></InputAdornment> }} />
+              <TextField size="small" aria-label="検索" placeholder="検索..." value={search} onChange={(event) => setSearch(event.target.value)} InputProps={{ startAdornment: <InputAdornment position="start"><SearchRoundedIcon /></InputAdornment> }} />
             </Box>
           </Box>
 

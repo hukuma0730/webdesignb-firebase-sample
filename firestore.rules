@@ -111,7 +111,7 @@ service cloud.firestore {
       let like = likePath(postId, userId);
       return beforePost.data.likesCount is int
         && afterPost.data.likesCount == beforePost.data.likesCount + 1
-        && afterPost.diff(beforePost).affectedKeys().hasOnly(['likesCount'])
+        && afterPost.data.diff(beforePost.data).affectedKeys().hasOnly(['likesCount'])
         && !exists(like)
         && existsAfter(like)
         && getAfter(like).data.createdAt == request.time;
@@ -124,7 +124,7 @@ service cloud.firestore {
       return beforePost.data.likesCount is int
         && beforePost.data.likesCount > 0
         && afterPost.data.likesCount == beforePost.data.likesCount - 1
-        && afterPost.diff(beforePost).affectedKeys().hasOnly(['likesCount'])
+        && afterPost.data.diff(beforePost.data).affectedKeys().hasOnly(['likesCount'])
         && exists(like)
         && !existsAfter(like);
     }
@@ -142,7 +142,7 @@ service cloud.firestore {
             ? 'closed'
             : 'open'
         )
-        && afterRecruitment.diff(beforeRecruitment).affectedKeys().hasOnly(['participantCount', 'status'])
+        && afterRecruitment.data.diff(beforeRecruitment.data).affectedKeys().hasOnly(['participantCount', 'status'])
         && !exists(participant)
         && existsAfter(participant)
         && getAfter(participant).data.createdAt == request.time;
@@ -156,7 +156,7 @@ service cloud.firestore {
         && beforeRecruitment.data.participantCount > 1
         && afterRecruitment.data.participantCount == beforeRecruitment.data.participantCount - 1
         && afterRecruitment.data.status == beforeRecruitment.data.status
-        && afterRecruitment.diff(beforeRecruitment).affectedKeys().hasOnly(['participantCount'])
+        && afterRecruitment.data.diff(beforeRecruitment.data).affectedKeys().hasOnly(['participantCount'])
         && exists(participant)
         && !existsAfter(participant);
     }
