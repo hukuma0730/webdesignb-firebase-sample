@@ -1,41 +1,35 @@
-# webdesignb-firebase-sample
+# 俺たちのゲームルーム
 
-WebデザインB（第7回）の練習用アプリ「ふしぎ菓子店」です。
-第6回の完成形（props・products.json・state）から始めて、Firebase の Firestore をつなぎます。
+ゲームの話題を投稿したり、一緒にプレイするメンバーを募集したりできるFirebase連携SNSです。
 
-## 開き方
+## 開発環境の起動
 
-1. このページの右上の「☆ Star」を押す
-2. 緑の「Use this template」→「Open in a codespace」を押す（前回の codespace は使わず、新しく作る）
-3. 開いたら、下のターミナルで `npm install` → `npm start`。右下の「ブラウザーで開く」か、ポートタブの地球儀からアプリを開く
-4. GitHub に保存するときは、ソース管理でコミット →「ブランチを発行」→「Publish to GitHub private repository」
+1. `npm install`
+2. `.env.local` にFirebase Webアプリの設定値を設定する（`answer/6_env/env.local.example` 参照）
+3. FirebaseコンソールのAuthenticationでメール/パスワード認証を有効にする
+4. Firestore Databaseを作成し、[firestore.rules](./firestore.rules) のルールを適用する
+5. `npm start` で開発サーバーを起動する
 
-使い終わったら github.com/codespaces で「…」→「Stop codespace」。
+## 主な機能
 
-## ファイルの場所
+- メールアドレスでの新規登録・ログインとプロフィール編集
+- Firestoreを使った投稿、いいね、コメント、投稿削除
+- ゲーム募集の作成・参加・参加取消・終了・削除
+- ゲームタイトルによる絞り込みとキーワード検索
+- デスクトップ3カラム、モバイル対応のダークテーマ
 
-```
-.gitignore             Git に入れないファイルの一覧（.env.local も入っている）
-public/img/            商品の画像
-src/App.jsx            画面全体
-src/components/        コンポーネント
-src/data/products.json 商品のデータ
-src/firebase.js        Firebase の設定（授業で作る）
-answer/                各ステップの答え
-```
+## Firestoreデータ
 
-## 遅れたときは
+- `users/{uid}`: 表示名と自己紹介（本人のみ読み書き可能）
+- `posts/{postId}`: 公開投稿といいね数。`likes/{uid}` と `comments/{commentId}` をサブコレクションとして保持
+- `recruitments/{recruitmentId}`: 公開募集と参加人数。参加状態は `participants/{uid}` に保存し、本人のみ読み取り可能
 
-`answer` フォルダの中に、ステップごとの完成したファイルがあります。
-同じ名前のファイルの中身をコピーして、`src/components`（App.jsx と firebase.js は `src`）に貼り付けてください。
-`firebase.js` の firebaseConfig の中身は、自分のプロジェクトの値に置き換えてください。
+募集参加といいね数の更新はFirestoreトランザクションで行い、ルール側でもカウントの差分、重複、定員超過を検証します。参加者・いいねユーザーのID一覧は公開ドキュメントに保存しません。
 
-| フォルダ | 内容 |
-|---|---|
-| answer/1_firebase | firebase.js（まずはキーをベタ張りで動かす） |
-| answer/2_like | ① いいねボタン（Firestore の likes） |
-| answer/3_reviews | ② お客さまの声（Firestore の reviews） |
-| answer/4_products | ③ 商品のデータも Firestore に置く |
-| answer/5_rules | セキュリティルール（Firebase のコンソールに貼る） |
-| answer/6_env | キーを .env.local と Vercel の環境変数に移す |
-| answer/hatten_login | 発展：ログインした人だけ投稿できるようにする |
+## Firebase側で必要な設定
+
+Firebaseコンソールでメール/パスワード認証を有効化してFirestoreを作成してください。Firestoreの「ルール」画面にリポジトリの `firestore.rules` を適用します。Authenticationの承認済みドメインに、公開先ドメインも登録してください。
+
+FirebaseのWeb APIキー等はクライアントアプリ用の識別情報として既存の `.env.local` 設定をそのまま利用します。`.env.local` を公開・コミットしないでください。Firestoreルールを変更した場合はFirebaseコンソールへ再デプロイが必要です。
+
+既存データがある場合、ルールを公開する前に募集ドキュメントの `participantIds` を `participantCount` に置き換え、各参加者を `participants/{uid}`（`{ createdAt }`）へ移行してください。投稿ドキュメントには `likesCount: 0`（既存いいねがある場合は正しい件数）を追加し、既存 `likes/{uid}` から `uid` フィールドを削除してください。新しいルールでは旧形式のデータ更新を許可しません。

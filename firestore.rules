@@ -1,0 +1,311 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profileDataIsValid(data) {
+      return data.keys().hasOnly(['displayName', 'bio'])
+        && data.keys().hasAll(['displayName', 'bio'])
+        && data.displayName is string
+        && data.displayName.size() > 0
+        && data.displayName.size() <= 40
+        && data.bio is string
+        && data.bio.size() <= 200;
+    }
+
+    function postDataIsValid(data) {
+      return data.keys().hasOnly([
+          'uid', 'displayName', 'gameTitle', 'text', 'likesCount', 'createdAt'
+        ])
+        && data.keys().hasAll([
+          'uid', 'displayName', 'gameTitle', 'text', 'likesCount', 'createdAt'
+        ])
+        && data.uid is string
+        && data.displayName is string
+        && data.displayName.size() > 0
+        && data.displayName.size() <= 40
+        && data.gameTitle is string
+        && data.gameTitle.size() > 0
+        && data.gameTitle.size() <= 60
+        && data.text is string
+        && data.text.size() > 0
+        && data.text.size() <= 500
+        && data.likesCount is int
+        && data.likesCount >= 0;
+    }
+
+    function commentDataIsValid(data) {
+      return data.keys().hasOnly(['uid', 'displayName', 'text', 'createdAt'])
+        && data.keys().hasAll(['uid', 'displayName', 'text', 'createdAt'])
+        && data.uid is string
+        && data.displayName is string
+        && data.displayName.size() > 0
+        && data.displayName.size() <= 40
+        && data.text is string
+        && data.text.size() > 0
+        && data.text.size() <= 300;
+    }
+
+    function recruitmentDataIsValid(data) {
+      return data.keys().hasOnly([
+          'uid', 'displayName', 'gameTitle', 'title', 'description',
+          'maxParticipants', 'scheduledAt', 'voiceChat', 'playStyle',
+          'participantCount', 'status', 'createdAt'
+        ])
+        && data.keys().hasAll([
+          'uid', 'displayName', 'gameTitle', 'title', 'description',
+          'maxParticipants', 'scheduledAt', 'voiceChat', 'playStyle',
+          'participantCount', 'status', 'createdAt'
+        ])
+        && data.uid is string
+        && data.displayName is string
+        && data.displayName.size() > 0
+        && data.displayName.size() <= 40
+        && data.gameTitle is string
+        && data.gameTitle.size() > 0
+        && data.gameTitle.size() <= 60
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 80
+        && data.description is string
+        && data.description.size() > 0
+        && data.description.size() <= 500
+        && data.maxParticipants is int
+        && data.maxParticipants >= 2
+        && data.maxParticipants <= 20
+        && data.scheduledAt is string
+        && data.scheduledAt.size() > 0
+        && data.scheduledAt.size() <= 40
+        && data.voiceChat is bool
+        && data.playStyle is string
+        && data.playStyle.size() > 0
+        && data.playStyle.size() <= 30
+        && data.participantCount is int
+        && data.participantCount >= 1
+        && data.participantCount <= data.maxParticipants
+        && data.status in ['open', 'closed']
+        && (data.status == 'closed' || data.participantCount < data.maxParticipants);
+    }
+
+    function postPath(postId) {
+      return /databases/$(database)/documents/posts/$(postId);
+    }
+
+    function likePath(postId, userId) {
+      return /databases/$(database)/documents/posts/$(postId)/likes/$(userId);
+    }
+
+    function recruitmentPath(recruitmentId) {
+      return /databases/$(database)/documents/recruitments/$(recruitmentId);
+    }
+
+    function participantPath(recruitmentId, userId) {
+      return /databases/$(database)/documents/recruitments/$(recruitmentId)/participants/$(userId);
+    }
+
+    function validLikeIncrement(postId, userId) {
+      let beforePost = get(postPath(postId));
+      let afterPost = getAfter(postPath(postId));
+      let like = likePath(postId, userId);
+      return beforePost.data.likesCount is int
+        && afterPost.data.likesCount == beforePost.data.likesCount + 1
+        && afterPost.diff(beforePost).affectedKeys().hasOnly(['likesCount'])
+        && !exists(like)
+        && existsAfter(like)
+        && getAfter(like).data.createdAt == request.time;
+    }
+
+    function validLikeRemoval(postId, userId) {
+      let beforePost = get(postPath(postId));
+      let afterPost = getAfter(postPath(postId));
+      let like = likePath(postId, userId);
+      return beforePost.data.likesCount is int
+        && beforePost.data.likesCount > 0
+        && afterPost.data.likesCount == beforePost.data.likesCount - 1
+        && afterPost.diff(beforePost).affectedKeys().hasOnly(['likesCount'])
+        && exists(like)
+        && !existsAfter(like);
+    }
+
+    function validParticipantJoin(recruitmentId, userId) {
+      let beforeRecruitment = get(recruitmentPath(recruitmentId));
+      let afterRecruitment = getAfter(recruitmentPath(recruitmentId));
+      let participant = participantPath(recruitmentId, userId);
+      return beforeRecruitment.data.status == 'open'
+        && beforeRecruitment.data.uid != userId
+        && beforeRecruitment.data.participantCount < beforeRecruitment.data.maxParticipants
+        && afterRecruitment.data.participantCount == beforeRecruitment.data.participantCount + 1
+        && afterRecruitment.data.status == (
+          afterRecruitment.data.participantCount == beforeRecruitment.data.maxParticipants
+            ? 'closed'
+            : 'open'
+        )
+        && afterRecruitment.diff(beforeRecruitment).affectedKeys().hasOnly(['participantCount', 'status'])
+        && !exists(participant)
+        && existsAfter(participant)
+        && getAfter(participant).data.createdAt == request.time;
+    }
+
+    function validParticipantLeave(recruitmentId, userId) {
+      let beforeRecruitment = get(recruitmentPath(recruitmentId));
+      let afterRecruitment = getAfter(recruitmentPath(recruitmentId));
+      let participant = participantPath(recruitmentId, userId);
+      return beforeRecruitment.data.uid != userId
+        && beforeRecruitment.data.participantCount > 1
+        && afterRecruitment.data.participantCount == beforeRecruitment.data.participantCount - 1
+        && afterRecruitment.data.status == beforeRecruitment.data.status
+        && afterRecruitment.diff(beforeRecruitment).affectedKeys().hasOnly(['participantCount'])
+        && exists(participant)
+        && !existsAfter(participant);
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && profileDataIsValid(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /posts/{postId} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && postDataIsValid(request.resource.data)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.likesCount == 0
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn() && (
+        (
+          resource.data.uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['displayName', 'gameTitle', 'text'])
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.likesCount == resource.data.likesCount
+          && postDataIsValid(request.resource.data)
+        )
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likesCount'])
+          && postDataIsValid(request.resource.data)
+          && (
+            (
+              request.resource.data.likesCount == resource.data.likesCount + 1
+              && validLikeIncrement(postId, request.auth.uid)
+            )
+            || (
+              request.resource.data.likesCount == resource.data.likesCount - 1
+              && validLikeRemoval(postId, request.auth.uid)
+            )
+          )
+        )
+      );
+
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+
+      match /likes/{userId} {
+        allow read: if signedIn()
+          && request.auth.uid == userId
+          && exists(postPath(postId));
+        allow create: if signedIn()
+          && request.auth.uid == userId
+          && exists(postPath(postId))
+          && request.resource.data.keys().hasOnly(['createdAt'])
+          && request.resource.data.keys().hasAll(['createdAt'])
+          && request.resource.data.createdAt == request.time
+          && validLikeIncrement(postId, userId);
+        allow delete: if signedIn()
+          && request.auth.uid == userId
+          && exists(postPath(postId))
+          && validLikeRemoval(postId, userId);
+        allow update: if false;
+      }
+
+      match /comments/{commentId} {
+        allow read: if exists(postPath(postId));
+        allow create: if signedIn()
+          && exists(postPath(postId))
+          && commentDataIsValid(request.resource.data)
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time;
+        allow update: if signedIn()
+          && exists(postPath(postId))
+          && resource.data.uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text'])
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.displayName == resource.data.displayName
+          && request.resource.data.createdAt == resource.data.createdAt
+          && commentDataIsValid(request.resource.data);
+        allow delete: if signedIn()
+          && exists(postPath(postId))
+          && resource.data.uid == request.auth.uid;
+      }
+    }
+
+    match /recruitments/{recruitmentId} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && recruitmentDataIsValid(request.resource.data)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.participantCount == 1
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn() && (
+        (
+          resource.data.uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'displayName', 'gameTitle', 'title', 'description',
+            'maxParticipants', 'scheduledAt', 'voiceChat', 'playStyle', 'status'
+          ])
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.participantCount == resource.data.participantCount
+          && recruitmentDataIsValid(request.resource.data)
+        )
+        || (
+          signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['participantCount', 'status'])
+          && recruitmentDataIsValid(request.resource.data)
+          && validParticipantJoin(recruitmentId, request.auth.uid)
+        )
+        || (
+          signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['participantCount'])
+          && recruitmentDataIsValid(request.resource.data)
+          && validParticipantLeave(recruitmentId, request.auth.uid)
+        )
+      );
+
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+
+      match /participants/{userId} {
+        allow read: if signedIn()
+          && request.auth.uid == userId
+          && exists(recruitmentPath(recruitmentId));
+        allow create: if signedIn()
+          && request.auth.uid == userId
+          && exists(recruitmentPath(recruitmentId))
+          && request.resource.data.keys().hasOnly(['createdAt'])
+          && request.resource.data.keys().hasAll(['createdAt'])
+          && request.resource.data.createdAt == request.time
+          && validParticipantJoin(recruitmentId, userId);
+        allow delete: if signedIn()
+          && request.auth.uid == userId
+          && exists(recruitmentPath(recruitmentId))
+          && validParticipantLeave(recruitmentId, userId);
+        allow update: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

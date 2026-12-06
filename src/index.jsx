@@ -3,11 +3,29 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { createTheme, CssBaseline, ThemeProvider } from '@mui/material';
+
+const theme = createTheme({
+  palette: {
+    mode: 'dark',
+    primary: { main: '#9870f3' },
+    secondary: { main: '#bb8aff' },
+    background: { default: '#08090d', paper: '#101117' },
+    text: { primary: '#f2f0f8', secondary: '#9697a5' }
+  },
+  typography: {
+    fontFamily: "'DM Sans', 'Noto Sans JP', sans-serif"
+  },
+  shape: { borderRadius: 10 }
+});
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <App />
+    </ThemeProvider>
   </React.StrictMode>
 );
 

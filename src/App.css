@@ -1,4 +1,1076 @@
-.App {
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  color: #f2f0f8;
+  background:
+    radial-gradient(ellipse at 52% -18%, rgba(114, 75, 210, 0.13), transparent 38%),
+    #08090d;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 660px) 300px;
+  gap: 30px;
+  max-width: 1320px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.left-rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 30px 0 22px;
+  border-right: 1px solid #1e202b;
+}
+
+.brand,
+.mobile-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand {
+  padding: 0 12px;
+}
+
+.brand h6,
+.mobile-header h6 {
+  color: #f5f2fb;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.brand h6 span,
+.mobile-header h6 span {
+  color: #9c7af5;
+}
+
+.brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  color: #fff;
+  background: linear-gradient(140deg, #a777ff, #7148e6);
+  border-radius: 12px;
+  place-items: center;
+  box-shadow: 0 5px 22px rgba(132, 91, 246, 0.28);
+}
+
+.brand-mark svg {
+  font-size: 22px;
+}
+
+.main-nav {
+  margin-top: 40px;
+}
+
+.nav-item.MuiButton-root {
+  justify-content: flex-start;
+  min-height: 48px;
+  padding: 0 14px;
+  color: #9b9ba8;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.nav-item.MuiButton-root .MuiButton-startIcon {
+  margin-right: 15px;
+}
+
+.nav-item.MuiButton-root.active,
+.nav-item.MuiButton-root:hover {
+  color: #c8b4ff;
+  background: rgba(144, 106, 245, 0.12);
+}
+
+.nav-item.MuiButton-root.active::before {
+  position: absolute;
+  left: -1px;
+  width: 3px;
+  height: 25px;
+  background: #a17bff;
+  border-radius: 0 3px 3px 0;
+  content: '';
+}
+
+.primary-button.MuiButton-root {
+  min-height: 42px;
+  padding: 0 18px;
+  color: #fff;
+  background: linear-gradient(110deg, #9565f2, #7548df);
+  border-radius: 10px;
+  box-shadow: 0 5px 18px rgba(123, 80, 227, 0.2);
+  font-weight: 700;
+  text-transform: none;
+}
+
+.primary-button.MuiButton-root:hover {
+  background: linear-gradient(110deg, #a77dff, #8457ee);
+}
+
+.side-action.MuiButton-root {
+  width: calc(100% - 24px);
+  margin: 24px 12px 0;
+}
+
+.left-spacer {
+  flex: 1;
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px;
+  border-top: 1px solid #1e202b;
+}
+
+.user-avatar.MuiAvatar-root {
+  width: 40px;
+  height: 40px;
+  color: #e6dbff;
+  background: linear-gradient(145deg, #523885, #282044);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.account-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.account-copy .MuiTypography-root {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-row .MuiIconButton-root,
+.mobile-header .MuiIconButton-root {
+  color: #888998;
+}
+
+.login-button.MuiButton-root {
+  justify-content: flex-start;
+  color: #c5b0ff;
+  text-transform: none;
+}
+
+.main-column {
+  min-width: 0;
+  padding: 25px 0 60px;
+  border-right: 1px solid #1e202b;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 62px;
+  padding: 0 20px 17px;
+  border-bottom: 1px solid #1e202b;
+}
+
+.page-heading .MuiTypography-h5 {
+  letter-spacing: -0.5px;
+}
+
+.page-heading .MuiTypography-body2 {
+  margin-top: 3px;
+}
+
+.panel.MuiPaper-root,
+.panel.MuiCard-root {
+  color: #f2f0f8;
+  background: #101117;
+  border: 1px solid #222430;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.compose {
+  display: flex;
+  gap: 13px;
+  margin: 18px 14px;
+  padding: 17px 16px 14px;
+}
+
+.compose-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.compose .MuiInputBase-root {
+  color: #f2f0f8;
+  font-size: 14px;
+}
+
+.compose .MuiInputBase-root::before {
+  border-bottom-color: #282a36;
+}
+
+.compose .MuiInputBase-root:hover:not(.Mui-disabled, .Mui-error)::before {
+  border-bottom-color: #6b58a2;
+}
+
+.compose .MuiInputBase-input::placeholder {
+  color: #6f7180;
+  opacity: 1;
+}
+
+.compose-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.compose-footer .MuiTextField-root {
+  max-width: 210px;
+}
+
+.compose-footer .MuiOutlinedInput-root {
+  color: #d7d4e0;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.compose-footer .MuiOutlinedInput-notchedOutline {
+  border-color: #2a2b37;
+}
+
+.compose-footer .MuiTypography-root {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.compose-footer .primary-button.MuiButton-root {
+  min-height: 34px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.feed-tabs {
+  display: flex;
+  border-bottom: 1px solid #1e202b;
+}
+
+.feed-tabs .MuiButton-root {
+  position: relative;
+  min-width: 50%;
+  min-height: 48px;
+  color: #888a98;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.feed-tabs .MuiButton-root.selected-tab {
+  color: #d6c9ff;
+}
+
+.feed-tabs .MuiButton-root.selected-tab::after {
+  position: absolute;
+  right: 30%;
+  bottom: 0;
+  left: 30%;
+  height: 3px;
+  background: #9369f3;
+  border-radius: 4px 4px 0 0;
+  content: '';
+}
+
+.post-list {
+  gap: 1px;
+}
+
+.post-card.MuiCard-root {
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0;
+}
+
+.post-card .MuiCardContent-root {
+  padding: 18px 20px 13px;
+}
+
+.post-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.post-author {
+  flex: 1;
+}
+
+.post-author .MuiTypography-root {
+  line-height: 1.35;
+}
+
+.post-top .MuiIconButton-root,
+.comment-row .MuiIconButton-root,
+.recruitment-footer .MuiIconButton-root {
+  color: #747583;
+}
+
+.game-chip.MuiChip-root {
+  height: 25px;
+  margin: 14px 0 9px;
+  color: #c9b8ff;
+  background: rgba(140, 103, 232, 0.12);
+  border: 1px solid rgba(148, 112, 234, 0.19);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.game-chip .MuiChip-icon {
+  width: 7px;
+  height: 7px;
+  margin-left: 9px;
+  color: #a67aff;
+}
+
+.chip-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: #aa7cff;
+  border-radius: 50%;
+}
+
+.post-text {
+  color: #dedce6;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-actions {
+  align-items: center;
+  margin-top: 12px;
+}
+
+.post-action.MuiButton-root {
+  min-width: 50px;
+  color: #828390;
+  font-size: 12px;
+  text-transform: none;
+}
+
+.post-action.MuiButton-root .MuiButton-startIcon {
+  margin-right: 6px;
+}
+
+.post-action.MuiButton-root .MuiSvgIcon-root {
+  font-size: 18px;
+}
+
+.post-action.MuiButton-root.liked {
+  color: #ed6b9b;
+}
+
+.comments-area {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #252631;
+}
+
+.comment-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.comment-row > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.comment-avatar.MuiAvatar-root,
+.mini-avatar.MuiAvatar-root {
+  width: 26px;
+  height: 26px;
+  color: #d8caff;
+  background: #302544;
+  font-size: 10px;
+}
+
+.comment-row .MuiTypography-body2 {
+  color: #d0ced8;
+  overflow-wrap: anywhere;
+}
+
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comment-form .MuiOutlinedInput-root {
+  color: #eee;
+  font-size: 13px;
+}
+
+.comment-form .MuiOutlinedInput-notchedOutline {
+  border-color: #292b37;
+}
+
+.comment-form .MuiButton-root {
+  color: #bca3ff;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px 12px;
+}
+
+.compact-button.MuiButton-root {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.recruitment-list {
+  padding: 0 14px;
+}
+
+.recruitment-card.MuiCard-root {
+  border-radius: 13px;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.recruitment-card.MuiCard-root:hover {
+  border-color: #51416f;
+  transform: translateY(-1px);
+}
+
+.recruitment-card .MuiCardContent-root {
+  padding: 17px;
+}
+
+.recruitment-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.recruitment-card .game-chip {
+  margin: 0 0 8px;
+}
+
+.recruitment-title.MuiTypography-root {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.open-chip.MuiChip-root,
+.closed-chip.MuiChip-root {
+  height: 24px;
+  color: #7edbb2;
+  background: rgba(60, 184, 124, 0.1);
+  font-size: 10px;
+}
+
+.closed-chip.MuiChip-root {
+  color: #a4a4b0;
+  background: #22232c;
+}
+
+.recruitment-description.MuiTypography-root {
+  margin-top: 9px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.recruitment-tags {
+  margin: 14px 0;
+}
+
+.recruitment-tags .MuiChip-root {
+  height: 25px;
+  color: #aaa9b6;
+  background: #191a23;
+  font-size: 10px;
+}
+
+.recruitment-tags .MuiChip-icon {
+  width: 15px;
+  height: 15px;
+  color: #a891e1;
+}
+
+.participant-line,
+.recruitment-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.participant-line .MuiTypography-root {
+  font-size: 11px;
+}
+
+.participant-progress.MuiLinearProgress-root {
+  height: 4px;
+  margin: 9px 0 10px;
+  background: #25232f;
+  border-radius: 5px;
+}
+
+.participant-progress .MuiLinearProgress-bar {
+  background: linear-gradient(90deg, #9068e7, #bc8cff);
+  border-radius: 5px;
+}
+
+.participant-avatars {
+  display: flex;
+  padding-left: 3px;
+}
+
+.participant-avatars .MuiAvatar-root {
+  margin-left: -3px;
+  border: 2px solid #101117;
+}
+
+.participant-avatars .participant-1 {
+  background: #303e61;
+}
+
+.participant-avatars .participant-2 {
+  background: #51402d;
+}
+
+.participant-avatars .participant-3 {
+  background: #374e42;
+}
+
+.empty-avatar.MuiAvatar-root {
+  color: #858493;
+  background: #1d1d27;
+  border: 1px dashed #444351;
+}
+
+.join-button.MuiButton-root {
+  color: #9998a5;
+  border-color: #353541;
+  font-size: 11px;
+  text-transform: none;
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 18px 14px 0;
+  padding: 17px;
+}
+
+.profile-avatar.MuiAvatar-root {
+  width: 58px;
+  height: 58px;
+  color: #e1d4ff;
+  background: linear-gradient(145deg, #714ab5, #30294b);
+  font-size: 22px;
+}
+
+.profile-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.profile-info .MuiTypography-body2 {
+  margin-top: 3px;
+  line-height: 1.6;
+}
+
+.profile-summary .MuiButton-root {
+  color: #c9b9ef;
+  border-color: #353044;
+  font-size: 12px;
+  text-transform: none;
+}
+
+.posts-heading {
+  padding-top: 22px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  margin: 18px 14px;
+  padding: 36px 20px;
+  color: #888996;
   text-align: center;
-  padding: 0 16px 48px;
+}
+
+.empty-state > .MuiSvgIcon-root {
+  color: #8d6bd1;
+  font-size: 32px;
+}
+
+.right-rail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding: 25px 0;
+}
+
+.search-field .MuiOutlinedInput-root {
+  color: #e8e5ee;
+  background: #111219;
+  border-radius: 11px;
+  font-size: 13px;
+}
+
+.search-field .MuiOutlinedInput-notchedOutline {
+  border-color: #252631;
+}
+
+.search-field .MuiSvgIcon-root {
+  color: #777987;
+  font-size: 20px;
+}
+
+.side-panel {
+  margin-top: 20px;
+  padding: 17px 15px;
+  background: #101117;
+  border: 1px solid #222430;
+  border-radius: 14px;
+}
+
+.side-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.side-panel-heading .MuiSvgIcon-root {
+  color: #a481f6;
+}
+
+.game-list {
+  gap: 2px;
+}
+
+.game-row.MuiButton-root {
+  justify-content: flex-start;
+  gap: 11px;
+  min-height: 56px;
+  margin: 0 -7px;
+  padding: 5px 7px;
+  color: #eeedf3;
+  border-radius: 9px;
+  text-align: left;
+  text-transform: none;
+}
+
+.game-row.MuiButton-root:hover,
+.game-row.MuiButton-root.game-selected {
+  background: #1a1923;
+}
+
+.game-number {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  color: #bca2ff;
+  background: #282137;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 800;
+  place-items: center;
+}
+
+.number-2 {
+  color: #ffb987;
+  background: #31251f;
+}
+
+.number-3 {
+  color: #82d8b8;
+  background: #1e2b27;
+}
+
+.number-4 {
+  color: #ed9bc7;
+  background: #322433;
+}
+
+.number-5 {
+  color: #8bb9ff;
+  background: #222c3b;
+}
+
+.game-row-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.game-row-copy .MuiTypography-root {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-row .MuiChip-root {
+  color: #bba2ff;
+  background: #29223a;
+  font-size: 9px;
+}
+
+.callout-panel {
+  padding: 17px;
+}
+
+.callout-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 13px;
+  color: #c0aaff;
+  background: #282139;
+  border-radius: 11px;
+  place-items: center;
+}
+
+.callout-panel > .MuiTypography-body2 {
+  margin: 7px 0 15px;
+  line-height: 1.65;
+}
+
+.callout-panel .primary-button.MuiButton-root {
+  min-height: 37px;
+  font-size: 12px;
+}
+
+.footer-note {
+  padding: 16px 4px;
+  color: #626371;
+  font-size: 10px;
+}
+
+.mobile-header,
+.mobile-search,
+.mobile-nav {
+  display: none;
+}
+
+.dialog-form.MuiDialogContent-root {
+  display: grid;
+  gap: 15px;
+  padding-top: 10px;
+}
+
+.dialog-form .MuiOutlinedInput-root {
+  color: #eeeaf5;
+}
+
+.dialog-form .MuiOutlinedInput-notchedOutline {
+  border-color: #383746;
+}
+
+.dialog-form .MuiInputLabel-root {
+  color: #a3a1af;
+}
+
+.dialog-form input[type='datetime-local'] {
+  color-scheme: dark;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-grid > * {
+  min-width: 0;
+}
+
+.form-grid > .MuiFormControl-root,
+.form-grid > .form-labeled-field {
+  align-self: end;
+}
+
+.form-labeled-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field-label {
+  color: #a3a1af;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.form-grid input[type='datetime-local'] {
+  min-width: 0;
+  width: 100%;
+}
+
+.loading-screen {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  background: rgba(8, 9, 13, 0.68);
+  place-items: center;
+}
+
+.loading-screen .MuiCircularProgress-root {
+  color: #a17bff;
+}
+
+@media (max-width: 1120px) {
+  .layout {
+    grid-template-columns: 215px minmax(0, 660px);
+    gap: 22px;
+    max-width: 950px;
+  }
+
+  .right-rail {
+    display: none;
+  }
+
+  .main-column {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .layout {
+    display: block;
+    padding: 0;
+  }
+
+  .left-rail {
+    display: none;
+  }
+
+  .main-column {
+    padding: 0 0 84px;
+    border: 0;
+  }
+
+  .mobile-header {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    display: flex;
+    height: 58px;
+    padding: 0 16px;
+    background: rgba(8, 9, 13, 0.94);
+    border-bottom: 1px solid #1e202b;
+    backdrop-filter: blur(14px);
+  }
+
+  .mobile-header .brand-mark {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+  }
+
+  .mobile-header .brand-mark svg {
+    font-size: 19px;
+  }
+
+  .mobile-header h6 {
+    flex: 1;
+    font-size: 15px;
+  }
+
+  .small-avatar.MuiAvatar-root {
+    width: 31px;
+    height: 31px;
+    font-size: 12px;
+  }
+
+  .page-heading {
+    min-height: 65px;
+    padding: 12px 16px;
+  }
+
+  .page-heading .MuiTypography-h5 {
+    font-size: 19px;
+  }
+
+  .page-heading .MuiTypography-body2 {
+    font-size: 11px;
+  }
+
+  .mobile-search {
+    display: block;
+    width: 42px;
+    overflow: hidden;
+  }
+
+  .mobile-search:focus-within {
+    width: 165px;
+  }
+
+  .mobile-search .MuiOutlinedInput-root {
+    height: 37px;
+    color: #e9e6ef;
+    background: #111219;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .mobile-search .MuiOutlinedInput-notchedOutline {
+    border-color: #252631;
+  }
+
+  .mobile-search .MuiInputAdornment-root {
+    margin-right: 4px;
+  }
+
+  .mobile-search .MuiSvgIcon-root {
+    color: #8b8c99;
+    font-size: 19px;
+  }
+
+  .compose {
+    gap: 9px;
+    margin: 12px 10px;
+    padding: 13px 11px;
+  }
+
+  .compose .user-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .compose-footer {
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .compose-footer .MuiTextField-root {
+    max-width: 150px;
+  }
+
+  .compose-footer .MuiOutlinedInput-root {
+    height: 34px;
+    font-size: 11px;
+  }
+
+  .compose-footer .MuiTypography-root {
+    display: none;
+  }
+
+  .compose-footer .primary-button.MuiButton-root {
+    margin-left: auto;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .post-card .MuiCardContent-root {
+    padding: 15px 15px 11px;
+  }
+
+  .post-text {
+    font-size: 13px;
+  }
+
+  .section-heading {
+    padding: 16px 12px 10px;
+  }
+
+  .section-heading .MuiTypography-root {
+    font-size: 16px;
+  }
+
+  .recruitment-list {
+    padding: 0 10px;
+  }
+
+  .recruitment-card .MuiCardContent-root {
+    padding: 14px;
+  }
+
+  .recruitment-title.MuiTypography-root {
+    font-size: 14px;
+  }
+
+  .profile-summary {
+    margin: 12px 10px 0;
+    padding: 13px;
+  }
+
+  .profile-avatar.MuiAvatar-root {
+    width: 46px;
+    height: 46px;
+  }
+
+  .profile-info .MuiTypography-body2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .mobile-nav {
+    position: fixed;
+    z-index: 10;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-around;
+    height: 60px;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: rgba(12, 13, 19, 0.96);
+    border-top: 1px solid #242530;
+    backdrop-filter: blur(16px);
+  }
+
+  .mobile-nav .MuiIconButton-root {
+    width: 56px;
+    color: #8d8e9b;
+  }
+
+  .mobile-nav .MuiIconButton-root:hover {
+    color: #c9b4ff;
+  }
+}
+
+@media (max-width: 420px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recruitment-tags {
+    gap: 5px;
+  }
+
+  .recruitment-tags .MuiChip-root {
+    max-width: 100%;
+    font-size: 9px;
+  }
 }
