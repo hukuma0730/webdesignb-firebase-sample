@@ -4,7 +4,6 @@ import {
   collection,
   deleteDoc,
   doc,
-  getDoc,
   limit,
   onSnapshot,
   orderBy,
@@ -43,7 +42,7 @@ import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import LoginRoundedIcon from '@mui/icons-material/LoginRounded';
 import EditRoundedIcon from '@mui/icons-material/EditRounded';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { onAuthStateChanged, signOut, updateProfile } from 'firebase/auth';
 import { auth, db } from './firebase';
 import AuthDialog from './components/AuthDialog';
 import PostCard from './components/PostCard';
@@ -79,23 +78,41 @@ function App() {
 
   const displayName = profile?.displayName || user?.displayName || 'ゲーマー';
 
-  useEffect(() => onAuthStateChanged(auth, async (currentUser) => {
-    setUser(currentUser);
-    setAuthReady(true);
-    if (!currentUser) {
-      setProfile(null);
-      return;
-    }
-    try {
-      const snapshot = await getDoc(doc(db, 'users', currentUser.uid));
-      setProfile(snapshot.exists() ? snapshot.data() : {
-        displayName: currentUser.displayName || 'ゲーマー',
-        bio: ''
-      });
-    } catch (error) {
-      setNotice(getErrorMessage(error));
-    }
-  }), []);
+  useEffect(() => {
+    let unsubscribeProfile = null;
+
+    const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
+      if (unsubscribeProfile) {
+        unsubscribeProfile();
+        unsubscribeProfile = null;
+      }
+
+      setUser(currentUser);
+      setAuthReady(true);
+      if (!currentUser) {
+        setProfile(null);
+        return;
+      }
+
+      unsubscribeProfile = onSnapshot(
+        doc(db, 'users', currentUser.uid),
+        (snapshot) => {
+          setProfile(snapshot.exists() ? snapshot.data() : {
+            displayName: currentUser.displayName || 'ゲーマー',
+            bio: ''
+          });
+        },
+        (error) => {
+          setNotice(getErrorMessage(error));
+        }
+      );
+    });
+
+    return () => {
+      if (unsubscribeProfile) unsubscribeProfile();
+      unsubscribeAuth();
+    };
+  }, []);
 
   useEffect(() => {
     const postsQuery = query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(100));
@@ -297,6 +314,7 @@ function App() {
     }
     try {
       await setDoc(doc(db, 'users', user.uid), nextProfile, { merge: true });
+      await updateProfile(user, { displayName: nextProfile.displayName });
       setProfile(nextProfile);
       setEditProfile(false);
       setNotice('プロフィールを更新しました。');

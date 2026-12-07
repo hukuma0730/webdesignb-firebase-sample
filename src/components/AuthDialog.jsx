@@ -26,6 +26,10 @@ export default function AuthDialog({ open, onClose, onError }) {
     const email = String(form.get('email') || '').trim();
     const password = String(form.get('password') || '');
     const displayName = String(form.get('displayName') || '').trim();
+    if (registering && !displayName) {
+      onError(new Error('ユーザー名を入力してください。'));
+      return;
+    }
     setBusy(true);
     try {
       if (registering) {
